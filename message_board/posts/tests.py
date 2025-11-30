@@ -5,7 +5,7 @@ from .models import Post
 
 
 # Create your tests here.
-class HomepageTests(SimpleTestCase):
+class HomepageTests(TestCase):
     '''Тестуємо початкову сторінку додатку'''
 
     def test_url_exists_at_correct_location(self):
@@ -21,7 +21,7 @@ class HomepageTests(SimpleTestCase):
         self.assertTemplateUsed(response, "home.html") # тестуємо наявність шаблону сторінки
 
 
-class AboutpageTest(SimpleTestCase):
+class AboutpageTest(TestCase):
     '''Тестуємо сторінку about'''
 
     def test_url_exists_at_correct_location(self):
