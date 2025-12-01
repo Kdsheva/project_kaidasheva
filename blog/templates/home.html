@@ -4,8 +4,12 @@
 {% block content %}
 {% for post in post_list %}
     <div class="post-entry">
+        <span style="background: #4facfe; color: white; padding: 4px 10px; border-radius: 4px; font-size: 0.9em; margin-right: 10px;">
+            fix01
+        </span>
         <h2><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h2>
         <p>{{ post.body }}</p>
     </div>
+       
 {% endfor %}
 {% endblock content %}
