@@ -1,0 +1,336 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inter', 'Segoe UI', sans-serif;
+    }
+    
+    .detail-container {
+        background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+        min-height: calc(100vh - 100px);
+        padding: 40px 20px;
+    }
+    
+    .detail-card {
+        background: white;
+        max-width: 700px;
+        margin: 0 auto;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(76, 175, 80, 0.15);
+        padding: 40px;
+        border-top: 5px solid #4CAF50;
+        animation: slideIn 0.5s ease;
+    }
+    
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .detail-header {
+        text-align: center;
+        margin-bottom: 35px;
+        padding-bottom: 25px;
+        border-bottom: 2px solid #f0f4f8;
+    }
+    
+    .measurement-id {
+        display: inline-block;
+        background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+        color: white;
+        padding: 8px 20px;
+        border-radius: 50px;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+    }
+    
+    .detail-header h2 {
+        color: #2c3e50;
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+    }
+    
+    .detail-header h2:before {
+        content: "📊";
+        font-size: 36px;
+    }
+    
+    .measurement-date {
+        color: #666;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 10px;
+    }
+    
+    .measurement-date:before {
+        content: "📅";
+    }
+    
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin-bottom: 40px;
+    }
+    
+    .info-card {
+        background: #f8fafc;
+        border-radius: 15px;
+        padding: 25px;
+        border-left: 4px solid #4CAF50;
+        transition: transform 0.3s;
+    }
+    
+    .info-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+    
+    .info-card h3 {
+        color: #2c3e50;
+        font-size: 18px;
+        margin-bottom: 20px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .info-card.description h3:before {
+        content: "📝";
+    }
+    
+    .info-card.weather h3:before {
+        content: "🌤️";
+    }
+    
+    .description-text {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        line-height: 1.6;
+        color: #4a5568;
+        border: 1px solid #eef2f7;
+    }
+    
+    .weather-metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 20px;
+    }
+    
+    .metric {
+        text-align: center;
+        padding: 20px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s;
+    }
+    
+    .metric:hover {
+        transform: scale(1.05);
+    }
+    
+    .metric-icon {
+        font-size: 32px;
+        margin-bottom: 12px;
+        display: block;
+    }
+    
+    .metric-label {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 8px;
+        font-weight: 500;
+    }
+    
+    .metric-value {
+        font-size: 24px;
+        font-weight: 700;
+        color: #2c3e50;
+    }
+    
+    .metric.temperature .metric-icon { color: #e74c3c; }
+    .metric.pressure .metric-icon { color: #3498db; }
+    .metric.wind .metric-icon { color: #9b59b6; }
+    .metric.precipitation .metric-icon { color: #2ecc71; }
+    
+    .actions {
+        display: flex;
+        gap: 15px;
+        margin-top: 40px;
+        padding-top: 30px;
+        border-top: 2px solid #f0f4f8;
+        justify-content: center;
+    }
+    
+    .action-btn {
+        padding: 14px 28px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 16px;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        min-width: 180px;
+    }
+    
+    .action-btn.home {
+        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        color: white;
+    }
+    
+    .action-btn.edit {
+        background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+        color: white;
+    }
+    
+    .action-btn.delete {
+        background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+        color: white;
+    }
+    
+    .action-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    }
+    
+    .action-btn:active {
+        transform: translateY(-1px);
+    }
+    
+    .action-btn.home:before { content: "🏠"; }
+    .action-btn.edit:before { content: "✏️"; }
+    .action-btn.delete:before { content: "🗑️"; }
+    
+    .weather-summary {
+        background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        border-radius: 15px;
+        padding: 25px;
+        margin-top: 30px;
+        text-align: center;
+    }
+    
+    .summary-text {
+        font-size: 18px;
+        font-weight: 600;
+        color: #1565c0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    @media (max-width: 768px) {
+        .detail-card {
+            padding: 25px;
+        }
+        
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .weather-metrics {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .actions {
+            flex-direction: column;
+        }
+        
+        .action-btn {
+            width: 100%;
+        }
+        
+        .detail-header h2 {
+            font-size: 26px;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .weather-metrics {
+            grid-template-columns: 1fr;
+        }
+        
+        .detail-card {
+            padding: 20px;
+        }
+    }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<div class="detail-container">
+    <div class="detail-card">
+        <div class="detail-header">
+            <div class="measurement-id">ВИМІРЮВАННЯ #{{ post.id }}</div>
+            <h2>Деталі вимірювання</h2>
+            <div class="measurement-date">{{ post.data }}</div>
+        </div>
+        
+        <div class="info-grid">
+            <div class="info-card description">
+                <h3>Опис погоди</h3>
+                <div class="description-text">
+                    {{ post.text }}
+                </div>
+            </div>
+            
+            <div class="info-card weather">
+                <h3>Метеорологічні дані</h3>
+                <div class="weather-metrics">
+                    <div class="metric temperature">
+                        <span class="metric-icon">🌡️</span>
+                        <div class="metric-label">Температура</div>
+                        <div class="metric-value">{{ post.temperature }}°C</div>
+                    </div>
+                    
+                    <div class="metric pressure">
+                        <span class="metric-icon">📊</span>
+                        <div class="metric-label">Атмосферний тиск</div>
+                        <div class="metric-value">{{ post.pressure }} hPa</div>
+                    </div>
+                    
+                    <div class="metric wind">
+                        <span class="metric-icon">💨</span>
+                        <div class="metric-label">Швидкість вітру</div>
+                        <div class="metric-value">{{ post.wind_speed }} м/с</div>
+                    </div>
+                    
+                    <div class="metric precipitation">
+                        <span class="metric-icon">🌧️</span>
+                        <div class="metric-label">Ймовірність опадів</div>
+                        <div class="metric-value">{{ post.precipitation_probability }}%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+       
+
+        <div class="actions">
+            <a href="{% url 'home' %}" class="action-btn home">На головну</a>
+            <a href="{% url 'post_edit' post.pk %}" class="action-btn edit">Редагувати</a>
+            <a href="{% url 'post_delete' post.pk %}" class="action-btn delete">Видалити</a>
+        </div>
+    </div>
+</div>
+{% endblock content %}

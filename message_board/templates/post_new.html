@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Додати вимірювання погоди</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 28px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .header h1:before {
+            content: "🌤️";
+            font-size: 32px;
+        }
+        
+        .header p {
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #34495e;
+            font-weight: 600;
+            font-size: 15px;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #3498db;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .error-message {
+            background: #ffebee;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 4px solid #f44336;
+        }
+        
+        .error-message h3 {
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #2980b9 0%, #1f639e 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(41, 128, 185, 0.3);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 15px;
+            border-radius: 6px;
+            transition: all 0.3s;
+            text-align: center;
+            width: 100%;
+            background: #f8f9fa;
+        }
+        
+        .back-link:hover {
+            background: #e8f4fc;
+            color: #2980b9;
+        }
+        
+        .back-link:before {
+            content: "←";
+            margin-right: 8px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+        
+        .weather-icon {
+            font-size: 24px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Додати нове вимірювання погоди</h1>
+            <p>Заповніть форму для запису метеорологічних даних</p>
+        </div>
+        
+        {% if form.errors %}
+            <div class="error-message">
+                <h3>⚠️ Знайдено помилки у формі:</h3>
+                {{ form.errors }}
+            </div>
+        {% endif %}
+        
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label>Опис погоди</label>
+                {{ form.text }}
+            </div>
+            
+            <div class="form-group">
+                <label>Дата вимірювання</label>
+                {{ form.data }}
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Температура (°C)</label>
+                    {{ form.temperature }}
+                </div>
+                
+                <div class="form-group">
+                    <label>Тиск (hPa)</label>
+                    {{ form.pressure }}
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Швидкість вітру (м/с)</label>
+                    {{ form.wind_speed }}
+                </div>
+                
+                <div class="form-group">
+                    <label>Ймовірність опадів (%)</label>
+                    {{ form.precipitation_probability }}
+                </div>
+            </div>
+            
+            <button type="submit" class="submit-btn">
+                💾 Зберегти вимірювання
+            </button>
+        </form>
+        
+        <a href="/" class="back-link">Повернутися на головну</a>
+    </div>
+    
+    <script>
+        // Добавляем плейсхолдеры и улучшаем поля
+        document.addEventListener('DOMContentLoaded', function() {
+            // Добавляем плейсхолдеры
+            const textField = document.querySelector('#id_text');
+            if (textField) textField.placeholder = 'Наприклад: Сонячно, без хмар...';
+            
+            const tempField = document.querySelector('#id_temperature');
+            if (tempField) tempField.placeholder = 'Наприклад: 22.5';
+            
+            const pressureField = document.querySelector('#id_pressure');
+            if (pressureField) pressureField.placeholder = 'Наприклад: 1013';
+            
+            const windField = document.querySelector('#id_wind_speed');
+            if (windField) windField.placeholder = 'Наприклад: 3.2';
+            
+            const precipField = document.querySelector('#id_precipitation_probability');
+            if (precipField) precipField.placeholder = '0-100';
+            
+            // Делаем поле даты более удобным
+            const dateField = document.querySelector('#id_data');
+            if (dateField) {
+                dateField.type = 'date';
+                if (!dateField.value) {
+                    const today = new Date().toISOString().split('T')[0];
+                    dateField.value = today;
+                }
+            }
+            
+            // Добавляем иконки к полям
+            const labels = document.querySelectorAll('label');
+            labels.forEach(label => {
+                if (label.textContent.includes('Температура')) {
+                    label.innerHTML = '🌡️ ' + label.textContent;
+                } else if (label.textContent.includes('Тиск')) {
+                    label.innerHTML = '📊 ' + label.textContent;
+                } else if (label.textContent.includes('вітру')) {
+                    label.innerHTML = '💨 ' + label.textContent;
+                } else if (label.textContent.includes('опадів')) {
+                    label.innerHTML = '🌧️ ' + label.textContent;
+                } else if (label.textContent.includes('Дата')) {
+                    label.innerHTML = '📅 ' + label.textContent;
+                } else if (label.textContent.includes('Опис')) {
+                    label.innerHTML = '📝 ' + label.textContent;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

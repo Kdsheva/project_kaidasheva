@@ -1,6 +1,26 @@
-<!-- templates/about.html -->
-{% extends "base.html" %}
-
-{% block content %}
-<h1>Сторінка about</h1>
-{% endblock content %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Про проект</title>
+    <style>
+        body { font-family: Arial; padding: 20px; max-width: 800px; margin: 0 auto; }
+        .container { background: #f9f9f9; padding: 30px; border-radius: 10px; }
+        h1 { color: #2c3e50; }
+        .back-link { display: inline-block; margin-top: 20px; color: #3498db; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 Про проект</h1>
+        <p>Ця система призначена для моніторингу та аналізу атмосферних вимірювань.</p>
+        <p><strong>Функціональність:</strong></p>
+        <ul>
+            <li>Запис температури, тиску, швидкості вітру</li>
+            <li>Відстеження ймовірності опадів</li>
+            <li>Перегляд історії вимірювань</li>
+            <li>Експорт даних</li>
+        </ul>
+        <a href="{% url 'home' %}" class="back-link">← На головну</a>
+    </div>
+</body>
+</html>
