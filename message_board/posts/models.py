@@ -7,8 +7,8 @@ class Post(models.Model):
     data = models.DateField(default=timezone.now)
     temperature = models.FloatField(default=0.0)
     pressure = models.IntegerField(default=0)
-    wind_speed = models.FloatField()
-    precipitation_probability = models.IntegerField()
+    wind_speed = models.FloatField(default=0)
+    precipitation_probability = models.IntegerField(default=0)
     
 
 class PostAdmin(admin.ModelAdmin):
